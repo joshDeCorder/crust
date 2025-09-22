@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Conservation Initiative</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --forest: #1F6F4A;
+            --teal: #2E8B86;
+            --beige: #F5EFE6;
+            --white: #FFFFFF;
+            --charcoal: #2B2B2B;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+  /* WhatsApp floating button styles */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 60px;
+        height: 60px;
+        background-color: #25D366;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 999;
+        transition: all 0.3s ease;
+    }
+    
+    .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    }
+    
+    /* Contact popup styles */
+    .contact-popup {
+        position: fixed;
+        bottom: 100px;
+        right: 25px;
+        width: 280px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        padding: 20px;
+    }
+    
+    .contact-popup.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    .contact-popup h3 {
+        color: var(--forest);
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 1.2rem;
+    }
+    
+    .contact-list {
+        list-style: none;
+    }
+    
+    .contact-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .contact-item:last-child {
+        border-bottom: none;
+    }
+    
+    .contact-icon {
+        width: 36px;
+        height: 36px;
+        background-color: var(--beige);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        color: var(--forest);
+        font-size: 16px;
+    }
+    
+    .contact-info {
+        flex: 1;
+    }
+    
+    .contact-name {
+        font-weight: 600;
+        color: var(--charcoal);
+        font-size: 0.95rem;
+    }
+    
+    .contact-role {
+        font-size: 0.8rem;
+        color: #777;
+    }
+    
+    .contact-link {
+        color: #25D366;
+        font-size: 20px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .contact-link:hover {
+        transform: scale(1.1);
+    }
+    
+    /* Close button */
+    .popup-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: #999;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .popup-close:hover {
+        color: var(--forest);
+    }
+    
+    /* Overlay */
+    .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 997;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .popup-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .whatsapp-float {
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            font-size: 26px;
+        }
+        
+        .contact-popup {
+            right: 20px;
+            width: 260px;
+        }
+    }
+
+
+
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--forest);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--teal);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            color: var(--teal);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--forest);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--forest);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--teal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--shadow);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--forest);
+            color: var(--forest);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--forest);
+            color: var(--white);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+        
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgb(255, 255, 255);
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--forest);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            color: var(--charcoal);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--forest);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--beige);
+            border-radius: 30px;
+            padding: 5px 15px;
+        }
+
+        .search-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 8px 0;
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-btn {
+            color: var(--forest);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px var(--shadow);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-result-item:hover {
+            background-color: var(--beige);
+        }
+
+        .search-result-item h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--forest);
+        }
+
+        .search-result-item p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: #666;
+        }
+
+        .no-results {
+            padding: 15px;
+            text-align: center;
+            color: #666;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--charcoal);
+            transition: var(--transition);
+        }
+
+        /* Hero Carousel - FIXED FOR MOBILE */
+        .hero {
+            padding-top: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            position: relative;
+            height: auto; /* Changed from fixed height to auto */
+            min-height: 500px; /* Minimum height for larger screens */
+        }
+
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .carousel-slide {
+            position: relative; /* Changed from absolute to relative */
+            width: 100%;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: opacity 1s ease;
+            display: flex;
+            background-color: var(--beige);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            height: auto;
+            min-height: 500px; /* Minimum height for the active slide */
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column; /* Stack on mobile by default */
+            width: 100%;
+        }
+
+        .slide-text {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: rgb(184, 184, 180);
+            order: 2; /* Text comes after image on mobile */
+        }
+
+        .slide-text h1 {
+            color: var(--forest);
+            margin-bottom: 20px;
+            font-size: 2rem; /* Smaller font for mobile */
+        }
+
+        .slide-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .slide-image {
+            order: 1; /* Image comes first on mobile */
+            overflow: hidden;
+            height: 300px; /* Fixed height for image on mobile */
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease;
+        }
+
+        .carousel-slide.active .slide-image img {
+            transform: scale(1.1);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 100;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--white);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--forest);
+            color: var(--white);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 100;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--white);
+            margin: 0 5px;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .indicator.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            transform: rotate(-2deg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--beige);
+        }
+
+        .newsletter-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .newsletter-text {
+            flex: 1;
+        }
+
+        .newsletter-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .newsletter-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+
+        .newsletter-btn {
+            background-color: var(--forest);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--teal);
+        }
+
+        /* Documents Section */
+        .documents-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .documents-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            padding: 20px 0;
+            gap: 30px;
+        }
+
+        .documents-slider::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .document-card {
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+
+        .document-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .document-content {
+            padding: 20px;
+        }
+
+        .document-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--forest);
+        }
+
+        .document-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: 777;
+        }
+
+        .document-description {
+            margin-bottom: 20px;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        /* Strength Section */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .strength-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .strength-card:hover {
+            transform: translateY(-10px);
+            background-color: var(--beige);
+        }
+
+        .strength-icon {
+            font-size: 2.5rem;
+            color: var(--forest);
+            margin-bottom: 20px;
+        }
+
+        .strength-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--forest);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 30px auto 20px;
+            border: 5px solid var(--beige);
+        }
+
+        .team-info {
+            padding: 0 20px 30px;
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--forest);
+        }
+
+        .team-post {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .team-country {
+            color: #777;
+            font-style: italic;
+        }
+
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-social {
+            bottom: 20px;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--forest);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--teal);
+            transform: translateY(-5px);
+        }
+
+        /* Testimonials Section */
+        .testimonials-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            background-color: var(--beige);
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .testimonial-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .testimonial-image img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--white);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .testimonial-content {
+            flex: 2;
+            padding: 0 40px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--forest);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .testimonial-text:before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .testimonial-text:after {
+            bottom: -40px;
+            right: -20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--forest);
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 80px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--teal);
+            padding-left: 5px;
+        }
+
+        .footer-countries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .country-tag {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .country-tag:hover {
+            background-color: var(--forest);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background-color: var(--forest);
+            transform: translateY(-5px);
+        }
+
+        .footer-newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .footer-newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 极 0 30px;
+            outline: none;
+        }
+
+        .footer-newsletter-btn {
+            background-color: var(--forest);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-newsletter-btn:hover {
+            background-color: var(--teal);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .powered-by {
+            margin-top: 10px;
+        }
+
+        /* Responsive Styles */
+        @media (min-width: 1024px) {
+            /* Desktop styles */
+            .slide-content {
+                flex-direction: row; /* Side by side on desktop */
+            }
+            
+            .slide-text {
+                order: 1; /* Text first on desktop */
+                flex: 1;
+            }
+            
+            .slide-image {
+                order: 2; /* Image second on desktop */
+                flex: 1;
+                height: auto; /* Reset height for desktop */
+            }
+            
+            .carousel-slide.active {
+                min-height: 500px; /* Taller slides for desktop */
+            }
+            
+            .slide-text h1 {
+                font-size: 2.5rem; /* Larger font for desktop */
+            }
+        }
+
+        @media (max-width: 1023px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-content, .newsletter-content {
+                flex-direction: column;
+            }
+            
+            .testimonial-slide {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .testimonial-content {
+                padding: 20px 0 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 101;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px var(--shadow);
+                z-index: 100;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-item {
+                margin: 20px 0;
+            }
+            
+            .search-container {
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .search-results {
+                width: 100%;
+            }
+            
+            .carousel {
+                min-height: 400px; /* Smaller min-height for mobile */
+            }
+            
+            .carousel-slide.active {
+                min-height: 400px; /* Smaller min-height for mobile */
+            }
+            
+            .slide-text {
+                padding: 20px; /* Less padding on mobile */
+            }
+            
+            .slide-text h1 {
+                font-size: 1.8rem; /* Smaller heading on mobile */
+            }
+            
+            .team-grid, .strength-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+</div>
+
+<!-- Contact Popup -->
+<div class="contact-popup">
+    <button class="popup-close">&times;</button>
+    <h3>Contact Our Team</h3>
+    <ul class="contact-list">
+        <li class="contact-item">
+            <div class="contact-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Akobundu Stanley</div>
+                <div class="contact-role">CEO</div>
+            </div>
+            <a href="https://wa.me/1234567890" target="_blank" class="contact-link">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </li>
+        <li class="contact-item">
+            <div class="contact-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Rogayah Mohamed</div>
+                <div class="contact-role">Assistant CEO</div>
+            </div>
+            <a href="https://wa.me/1234567891" target="_blank" class="contact-link">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </li>
+        <li class="contact-item">
+            <div class="contact-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Victoria Ngwankwe</div>
+                <div class="contact-role">Marketer</div>
+            </div>
+            <a href="https://wa.me/1234567892" target="_blank" class="contact-link">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </li>
+        <li class="contact-item">
+            <div class="contact-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">Jabez Ogwal</div>
+                <div class="contact-role">Coordinator</div>
+            </div>
+            <a href="https://wa.me/1234567893" target="_blank" class="contact-link">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- Overlay -->
+<div class="popup-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+  <img src="logo2.png" alt="CrustEcoNetwork" style="height:90px; width:100%; border-radius: 50px;">
+</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#team" class="nav-link">Our Team</a></li>
+                <li class="nav-item"><a href="#documents" class="nav-link">Documents</a></li>
+                <li class="nav-item"><a href="#strength" class="nav-link">Strength</a></li>
+                <li class="nav-item">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" class="search-input" placeholder="Search...">
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="search-results">
+                            <!-- Search results will be populated here -->
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel - FIXED FOR MOBILE -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="carousel">
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1>CrustEcoNetwork</h1>
+                                <p>A dynamic organization proudly represented across various African countries, dedicated to advancing environmental advocacy, 
+                                    fostering innovation, and providing sustainable education for all. Founded by a diverse group of passionate changemakers,
+                                     our mission is to empower communities and youth with the knowledge and tools necessary to take meaningful climate action</p>
+                                <a href="#strength" class="btn">Our Initiatives</a>
+                            </div>
+                            <div class="slide-image">
+                                <img src="hero/hero1.png" alt="Forest conservation">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1>Save The Environment</h1>
+                               </p>Saving the environment is vital for sustaining life on Earth. Protecting forests, reducing pollution, and conserving natural resources help maintain clean air, water, and fertile soil. Through collective action like tree planting, recycling, and using renewable energy, we can safeguard ecosystems and ensure a healthier planet for future generations.</p>
+
+
+                              
+                                <a href="#about" class="btn">Learn More</a>
+                            </div>
+                            <div class="slide-image">
+                                <img src="hero/hero2.jpg" alt="Community engagement">
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+                <div class="carousel-controls">
+                    <div class="carousel-btn prev-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-btn next-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <div class="indicator active"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>About Our Mission</h2>
+                <p>Learn about our vision for a sustainable future</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <strong><P>Crust Eco Network</P></strong>
+                    <p>Crust EcoNetwork is a dynamic organization proudly represented across various African countries, dedicated to advancing environmental advocacy, fostering innovation, and providing sustainable education for all. Founded by a diverse group of passionate changemakers, our mission is to empower communities and youth with the knowledge 
+                        and tools necessary to take meaningful climate action.</p>
+                    
+                    <a href="#" class="btn">Read More</a>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="about.png" alt="Team discussing conservation strategies">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Documents Section -->
+    <section class="documents" id="documents">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Resources & Documents</h2>
+                <p>Access our research reports and presentations</p>
+            </div>
+            <div class="documents-container">
+                <div class="documents-slider">
+                    <!-- Document 1 -->
+<div class="document-card fade-in">
+  <div class="document-content">
+    <h3 class="document-title">Climate justice</h3>
+    <div class="document-meta">
+      <span>2.4 MB</span>
+      <span>June 15, 2023</span>
+    </div>
+    <p class="document-description">
+      Comprehensive overview of our conservation achievements, financial reports, and future plans.
+    </p>
+    <a href="document/CIRCULAR ECONOMY CLASS PRESENTATION .pdf" download="CrustEcoNetwork_Forestry.pptx" class="btn btn-outline">
+      Download PPTX
+    </a>
+  </div>
+</div>
+
+                    <!-- Document 2 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">climate justice</h3>
+                            <div class="document-meta">
+                                <span>3.1 MB</span>
+                                <span>April 3, 2023</span>
+                            </div>
+                            <p class="document-description">Climate justice ensures fair solutions, protecting vulnerable communities from impacts</p>
+                            <a href="document/Climate Justice.pdf" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                    <!-- Document 3 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">green energy</h3>
+                            <div class="document-meta">
+                                <span>4.2 MB</span>
+                                <span>February 28, 2023</span>
+                            </div>
+                            <p class="document-description">Green energy harnesses natural resources to power sustainability and protect ecosystem.</p>
+                            <a href="document/Green Energy (1).pptx" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                    <!-- Document 4 -->
+                    <div class="document-card fade-in">
+                        <div class="document-content">
+                            <h3 class="document-title">Climate and health</h3>
+                            <div class="document-meta">
+                                <span>2.8 MB</span>
+                                <span>January 12, 2023</span>
+                            </div>
+                            <p class="document-description">Climate and health are deeply connected, influencing wellness and survival..</p>
+                            <a href="document/Climate & Health 101 An Introductory Crash Course.pdf" class="btn btn-outline">Download PPTX</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <div class="carousel-btn prev-doc">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-btn next-doc">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strength Section -->
+    <section class="strength" id="strength">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Strengths</h2>
+                <p>Key areas where we make a difference</p>
+            </div>
+            <div class="strength-grid">
+                <!-- Strength 1 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="strength-title">Potential for Scalability</h3>
+                    <p>Strong community engagement and advocacy which contribute to scaling up initiatives and projects</p>
+                </div>
+                <!-- Strength 2 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-user-tie"></i>
+
+                    </div>
+                    <h3 class="strength-title">Youth Leadership</h3>
+                    <p>Focusing on young people is a key strength, drawing on their innovative thinking and drive for change</p>
+                </div>
+                <!-- Strength 3 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-bullseye"></i>
+
+                    </div>
+                    <h3 class="strength-title">Multifaceted Approach</h3>
+                    <p>The combination of masterclasses, community engagement and advocacy creates a holistic strategy</p>
+                </div>
+                <!-- Strength 4 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                       <i class="fas fa-users"></i>
+
+                    </div>
+                    <h3 class="strength-title">Local Context</h3>
+                    <p>Their focus on African issues means they can tailor solutions to specific regional challenges and needs</p>
+                </div>
+                <!-- Strength 5 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="strength-title">Environmental Education</h3>
+                    <p>Raising awareness and building capacity for conservation in schools and communities.</p>
+                </div>
+                <!-- Strength 6 -->
+                <div class="strength-card fade-in">
+                    <div class="strength-icon">
+                        <i class="fas fa-hand-holding-water"></i>
+                    </div>
+                    <h3 class="strength-title">Sustainable Agriculture</h3>
+                    <p>Promoting farming practices that increase yields while protecting natural resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Team</h2>
+                <p>Meet the dedicated people behind our mission</p>
+            </div>
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card fade-in">
+                    <img src="team/stanley.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Akobundu Stanley Emeka</h3>
+                        <p class="team-post">Executive Director</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card fade-in">
+                    <img src="team/rogaya.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Rogayah Mohamed</h3>
+                        <p class="team-post">Associate Director</p>
+                        <p class="team-country">Sudan</p>
+                    </div>
+
+                    
+
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card fade-in">
+                    <img src="team/ruth.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Ruth Linus</h3>
+                        <p class="team-post">Program Lead Director</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                 <div class="team-card fade-in">
+                    <img src="team/omar.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Miski Omar</h3>
+                        <p class="team-post">Executive Member</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                  <!-- Team Member 3 -->
+                <div class="team-card fade-in">
+                    <img src="team/victoria.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Ngwankwe Oluomachi Victoria</h3>
+                        <p class="team-post">Social Media Director</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+               
+
+                   <!-- Team Member 3 -->
+                <div class="team-card fade-in">
+                    <img src="team/princess.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name"> Princess Oluomachi Chibudom</h3>
+                        <p class="team-post">Community Engagement Director</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+
+                <!-- Team Member 3 -->
+                <div class="team-card fade-in">
+                    <img src="team/abang.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Ngwankwe Abang Keziah</h3>
+                        <p class="team-post">Legal Adviser</p>
+                        <p class="team-country">Nigeria</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+
+                <!-- Team Member 4 -->
+                <div class="team-card fade-in">
+                    <img src="team/jabez.jpg" alt="Team member" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Jabez Ogwal</h3>
+                        <p class="team-post">Operations & Strategy Director</p>
+                        <p class="team-country">Uganda</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Testimonials</h2>
+                <p>What people say about our work</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonials-slider">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="testimonial/lindaa.jpg" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">My name is Linda Oloo, and the Green Masterclass transformed my perspective on climate issues. I once saw them as separate problems—health, energy, environment—but I now understand their interconnectedness. The program emphasized that climate action is a matter of justice and health, with vulnerable communities bearing the heaviest burdens. We explored solutions such as green building, renewable energy, circular economy models, green computing, and climate finance. These approaches highlight sustainable consumption, reducing digital footprints, and channeling resources effectively. I now feel empowered to bridge knowledge and action, and to contribute meaningfully to Africa’s sustainable and equitable future. </p>
+                            <p class="testimonial-author">-Linda Oloo Email:oloolinda@yahoo.com</p>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="testimonial/mahu.jpg" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">The Crust EcoNetwork Green Masterclass was a transformative experience for me as it gave me a firm grip on necessary knowledge on climate change, energy, circular economy among others. The topics covered were like armour meant to equip me with the required skill set and knowledge to navigate and fight problems in the climate space in Africa. Getting to hear other participants’ perspectives on various topics increased my awareness on how young people are addressing challenges riddling our societies. </p>
+                            <p class="testimonial-author">— MAHU KIMUTAI. Email:mahumoses@gmail.com </p>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="testimonial/ben.jpg" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">Enrolling in the CRUST ECO-NETWORK Cohort 2 has been a transformative journey, greatly shaping my understanding of sustainability and green energy. The program refined my skills in ecological stewardship while exposing me to diverse perspectives. Masterclasses covered climate justice, storytelling, circular economy, green computing, sustainable building, climate finance, and the link between climate and health. Each session was impactful, offering both practical insights and theoretical knowledge. This immersive experience has empowered me with the tools to bridge learning and action. I now feel prepared to design and implement initiatives that nurture our planet and advance a sustainable, resilient future.</p>
+                            <p class="testimonial-author">— KIPTOO BEN. Email:kiptoob485@gmail.com </p>
+                        </div>
+                    </div>
+
+ <!-- Testimonial 3 -->
+                    <div class="testimonial-slide">
+                        <div class="testimonial-image">
+                            <img src="testimonial/ahmad.jpg" alt="Testimonial author">
+                        </div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">Enrolling in the CRUST ECO-NETWORK Cohort 2 has been a transformative journey, greatly shaping my understanding of sustainability and green energy. The program refined my skills in ecological stewardship while exposing me to diverse perspectives. Masterclasses covered climate justice, storytelling, circular economy, green computing, sustainable building, climate finance, and the link between climate and health. Each session was impactful, offering both practical insights and theoretical knowledge. This immersive experience has empowered me with the tools to bridge learning and action. I now feel prepared to design and implement initiatives that nurture our planet and advance a sustainable, resilient future.</p>
+                            <p class="testimonial-author">— ABDURRUF AHMAD MUAZA. Email:abdurraufahmadm@gmail.com</p>
+                        </div>
+                    </div>
+
+
+
+
+                    
+                <div class="testimonial-controls">
+                    <div class="carousel-btn prev-testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="carousel-btn next-testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><极 href="#team">Our Team</a></li>
+                        <li><a href="#documents">Resources</a></li>
+                        <li><a href="#strength">Our Work</a></li>
+                        <li><a href="#">Get Involved</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Countries</h3>
+                    <div class="footer-countries">
+                        <span class="country-tag">Uganda</span>
+                        <span class="country-tag">Kenya</span>
+                        <span class="country-tag">Nigeria</span>
+                        <span class="country-tag">Sudan</span>
+                        <span class="country-tag">Libera</span>
+                        <span class="country-tag">Morroco</span>
+                        <span class="country-tag">Ghana</span>
+                    </div>
+                    <h3>Follow Us</h3>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +256 750 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@natureconserve.org</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Plot 123, Conservation Road<br>Kampala, Uganda</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to receive updates on our projects and impact.</p>
+                    <form class="footer-newsletter-form">
+                        <input type="email" class="footer-newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="footer-newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 NatureConserve. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p class="powered-by">Powered by chazonTech</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // Hero Carousel
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+            
+            // Add event listeners to controls
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Add event listeners to indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => showSlide(index));
+            });
+            
+            // Auto advance slides
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            // Pause auto advance when hovering over carousel
+            const carousel = document.querySelector('.carousel');
+            carousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            carousel.addEventListener('mouseleave', () => {
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // Document slider
+            const docSlider = document.querySelector('.documents-slider');
+            const prevDoc = document.querySelector('.prev-doc');
+            const nextDoc = document.querySelector('.next-doc');
+            
+            nextDoc.addEventListener('click', () => {
+                docSlider.scrollBy({ left: 330, behavior: 'smooth' });
+            });
+            
+            prevDoc.addEventListener('click', () => {
+                docSlider.scrollBy({ left: -330, behavior: 'smooth' });
+            });
+            
+            // Testimonial slider
+            const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+            const testimonialSlider = document.querySelector('.testimonials-slider');
+            const prevTestimonial = document.querySelector('.prev-testimonial');
+            const nextTestimonial = document.querySelector('.next-testimonial');
+            let currentTestimonial = 0;
+            
+            function showTestimonial(index) {
+                testimonialSlider.style.transform = `translateX(-${index * 100}%)`;
+                currentTestimonial = index;
+            }
+            
+            nextTestimonial.addEventListener('click', () => {
+                let nextIndex = (currentTestimonial + 1) % testimonialSlides.length;
+                showTestimonial(nextIndex);
+            });
+            
+            prevTestimonial.addEventListener('click', () => {
+                let prevIndex = (currentTestimonial - 1 + testimonialSlides.length) % testimonialSlides.length;
+                showTestimonial(prevIndex);
+            });
+            
+            // Auto advance testimonials
+            let testimonialInterval = setInterval(() => {
+                let nextIndex = (currentTestimonial + 1) % testimonialSlides.length;
+                showTestimonial(nextIndex);
+            }, 6000);
+            
+            // Pause auto advance when hovering over testimonial slider
+            testimonialSlider.addEventListener('mouseenter', () => clearInterval(testimonialInterval));
+            testimonialSlider.addEventListener('mouseleave', () => {
+                testimonialInterval = setInterval(() => {
+                    let nextIndex = (currentTestimonial + 1) % testimonialSlides.length;
+                    showTestimonial(nextIndex);
+                }, 6000);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Fade-in animation on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
+                    
+                    if (isVisible) {
+                        element.classList.add('appear');
+                    }
+                });
+            }
+            
+            // Initial check
+            checkFade();
+            
+            // Check on scroll
+            window.addEventListener('scroll', checkFade);
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchResults = document.querySelector('.search-results');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            // Sample search data - in a real application, this would be generated from your content
+            const searchData = [
+                {
+                    title: "Reforestation Program",
+                    content: "Our reforestation efforts across East Africa",
+                    category: "Programs",
+                    link: "#strength"
+                },
+                {
+                    title: "Wildlife Protection",
+                    content: "Initiatives to protect endangered species",
+                    category: "Programs",
+                    link: "#strength"
+                },
+                {
+                    title: "Annual Report 2023",
+                    content: "Download our latest annual report",
+                    category: "Documents",
+                    link: "#documents"
+                },
+                {
+                    title: "Community Engagement",
+                    content: "Working with local communities for sustainable solutions",
+                    category: "Approach",
+                    link: "#about"
+                },
+                {
+                    title: "David Okello",
+                    content: "Executive Director from Uganda",
+                    category: "Team",
+                    link: "#team"
+                },
+                {
+                    title: "Grace Mwangi",
+                    content: "Programs Lead from Kenya",
+                    category: "Team",
+                    link: "#team"
+                },
+                {
+                    title: "Climate Change Mitigation",
+                    content: "Our strategies to combat climate impacts",
+                    category: "Programs",
+                    link: "#strength"
+                },
+                {
+                    title: "Sustainable Agriculture",
+                    content: "Promoting eco-friendly farming practices",
+                    category: "Programs",
+                    link: "#strength"
+                }
+            ];
+            
+            // Perform search
+            function performSearch(query) {
+                if (!query.trim()) {
+                    searchResults.classList.remove('active');
+                    return;
+                }
+                
+                const results = searchData.filter(item => 
+                    item.title.toLowerCase().includes(query.toLowerCase()) || 
+                    item.content.toLowerCase().includes(query.toLowerCase()) ||
+                    item.category.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                displayResults(results, query);
+            }
+            
+            // Display search results
+            function displayResults(results, query) {
+                searchResults.innerHTML = '';
+                
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div class="no-results">No results found for "' + query + '"</div>';
+                } else {
+                    results.forEach(result => {
+                        const resultItem = document.createElement('div');
+                        resultItem.classList.add('search-result-item');
+                        resultItem.innerHTML = `
+                            <h4>${result.title}</h4>
+                            <p>${result.content}</p>
+                            <span class="search-category">${result.category}</span>
+                        `;
+                        
+                        resultItem.addEventListener('click', () => {
+                            window.location.href = result.link;
+                            searchResults.classList.remove('active');
+                            searchInput.value = '';
+                        });
+                        
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                searchResults.classList.add('active');
+            }
+            
+            // Event listeners for search
+            searchInput.addEventListener('input', (e) => {
+                performSearch(e.target.value);
+            });
+            
+            searchBtn.addEventListener('click', () => {
+                performSearch(searchInput.value);
+            });
+            
+            searchInput.addEventListener('focus', () => {
+                if (searchInput.value) {
+                    performSearch(searchInput.value);
+                }
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.search-container')) {
+                    searchResults.classList.remove('active');
+                }
+            });
+            
+            // Allow Enter key to search
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch(searchInput.value);
+                    e.preventDefault();
+                }
+            });
+        });
+
+
+
+
+        
+    // WhatsApp contact popup functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const whatsappButton = document.querySelector('.whatsapp-float');
+        const contactPopup = document.querySelector('.contact-popup');
+        const popupOverlay = document.querySelector('.popup-overlay');
+        const closeButton = document.querySelector('.popup-close');
+        
+        // Toggle popup visibility
+        function togglePopup() {
+            contactPopup.classList.toggle('active');
+            popupOverlay.classList.toggle('active');
+        }
+        
+        // Open popup when clicking the WhatsApp button
+        whatsappButton.addEventListener('click', togglePopup);
+        
+        // Close popup when clicking the close button
+        closeButton.addEventListener('click', togglePopup);
+        
+        // Close popup when clicking outside
+        popupOverlay.addEventListener('click', togglePopup);
+        
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && contactPopup.classList.contains('active')) {
+                togglePopup();
+            }
+        });
+        
+        // Prevent closing when clicking inside the popup
+        contactPopup.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    });
+
+    </script>
+</body>
+</html>
